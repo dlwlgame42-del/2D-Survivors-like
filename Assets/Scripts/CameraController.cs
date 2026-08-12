@@ -11,4 +11,9 @@ public class CameraController : MonoBehaviour
     {
         movement = GetComponent<Movement>();
     }
+
+    private void Update()
+    {
+
+    }
 }
