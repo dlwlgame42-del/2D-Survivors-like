@@ -1,0 +1,63 @@
+using Unity.VisualScripting;
+using UnityEngine;
+
+public abstract class EnemyBase : MonoBehaviour, IPoolable
+{
+    [Header("공통 스탯")]
+    [SerializeField] protected float maxHealth = 10f;
+    [SerializeField] protected float moveSpeed = 2f;
+    [SerializeField] protected int contactDamage = 1;
+
+    protected float currentHealth;
+    protected Transform target;
+
+    protected virtual void Awake()
+    {
+        target = GameObject.FindGameObjectWithTag("Player")?.transform;
+    }
+
+    protected virtual void Update()
+    {
+        Move();
+    }
+
+    protected virtual void Move()
+    {
+        if (target == null) return;
+
+        Vector3 dir = (target.position - transform.position).normalized;
+        transform.position += dir * moveSpeed * Time.deltaTime;
+    }
+
+    public virtual void TakeDamage(float amount)
+    {
+        currentHealth -= amount;
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    protected virtual void Die()
+    {
+        ObjectPoolManager.Instance.Release(gameObject);
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            // 플레이어 데미지 처리
+        }
+    }
+
+    public virtual void OnGetFromPool()
+    {
+        currentHealth = maxHealth;
+    }
+
+    public virtual void OnReleaseToPool()
+    {
+        // 상태 초기화
+    }
+}

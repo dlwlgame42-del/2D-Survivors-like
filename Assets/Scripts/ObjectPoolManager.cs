@@ -1,5 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
+public interface IPoolable
+{
+    void OnGetFromPool();
+    void OnReleaseToPool();
+}
 
 public class ObjectPoolManager : MonoBehaviour
 {
@@ -49,6 +54,11 @@ public class ObjectPoolManager : MonoBehaviour
 
         obj.transform.SetPositionAndRotation(position, rotation);
         obj.SetActive(true);
+
+        if (obj.TryGetComponent<IPoolable>(out var poolable))
+        {
+            poolable.OnGetFromPool();
+        }
 
         return obj;
     }
