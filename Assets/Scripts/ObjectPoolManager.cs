@@ -55,6 +55,8 @@ public class ObjectPoolManager : MonoBehaviour
         obj.transform.SetPositionAndRotation(position, rotation);
         obj.SetActive(true);
 
+        spawnedToPrefab[obj] = prefab;
+
         if (obj.TryGetComponent<IPoolable>(out var poolable))
         {
             poolable.OnGetFromPool();
@@ -66,6 +68,11 @@ public class ObjectPoolManager : MonoBehaviour
     public void Release(GameObject obj)
     {
         obj.SetActive(false);
+
+        if (obj.TryGetComponent<IPoolable>(out var poolable))
+        {
+            poolable.OnReleaseToPool();
+        }
 
         if (spawnedToPrefab.TryGetValue(obj, out GameObject prefab))
         {
