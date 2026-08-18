@@ -45,9 +45,9 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable
 
     private void OnCollisionStay2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.TryGetComponent<IDamageable>(out var damageable))
         {
-            // 플레이어 데미지 처리
+            damageable.TakeDamage(contactDamage);
         }
     }
 
