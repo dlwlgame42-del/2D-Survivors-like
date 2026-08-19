@@ -1,7 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public abstract class EnemyBase : MonoBehaviour, IPoolable
+public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 {
     [Header("공통 스탯")]
     [SerializeField] protected float maxHealth = 10f;

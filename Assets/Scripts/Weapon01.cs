@@ -12,7 +12,7 @@ public class Weapon01Projectile : WeaponBase
         foreach (var target in targets)
         {
             Vector3 dir = (target.position - transform.position).normalized;
-            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + 90f;
             Quaternion rot = Quaternion.Euler(0, 0, angle);
 
             GameObject proj = ObjectPoolManager.Instance.Get(projectilePrefab, transform.position, rot);
