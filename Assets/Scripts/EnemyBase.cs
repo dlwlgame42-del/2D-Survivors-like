@@ -8,6 +8,10 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     [SerializeField] protected float moveSpeed = 2f;
     [SerializeField] protected int contactDamage = 1;
 
+    [Header("경험치")]
+    [SerializeField] protected GameObject expOrbPrefab;
+    [SerializeField] protected int expAmount = 1;
+
     protected float currentHealth;
     protected Transform target;
 
@@ -40,10 +44,22 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 
     protected virtual void Die()
     {
+        SpawnExpOrb();
         ObjectPoolManager.Instance.Release(gameObject);
     }
 
-    private void OnCollisionStay2D(Collision2D collision)
+    protected virtual void SpawnExpOrb()
+    {
+        if (expOrbPrefab == null) return;
+
+        GameObject orb = ObjectPoolManager.Instance.Get(expOrbPrefab, transform.position, Quaternion.identity);
+
+        if (orb.TryGetComponent<ExpOrb>(out var expOrb))
+        {
+            expOrb.SetAmount(expAmount);
+        }
+    }
+    private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.TryGetComponent<IDamageable>(out var damageable))
         {
