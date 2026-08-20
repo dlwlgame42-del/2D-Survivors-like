@@ -20,6 +20,7 @@ public class Weapon01 : WeaponBase
             if (proj.TryGetComponent<Projectile>(out var projectile))
             {
                 projectile.SetDirection(dir);
+                projectile.SetDamage(CalculateDamage());
             }
         }
     }

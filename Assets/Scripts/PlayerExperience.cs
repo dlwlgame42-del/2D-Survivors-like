@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerExperience : MonoBehaviour
 {
-    [SerializeField] private float pickupRange = 3f; 
+    [SerializeField] private PlayerStats playerStats;
     [SerializeField] private LayerMask expOrbLayer;
 
     private int currentExp;
@@ -16,6 +16,7 @@ public class PlayerExperience : MonoBehaviour
 
     private void DetectNearbyOrbs()
     {
+        float pickupRange = playerStats.GetStat(StatType.PickupRange);
         Collider2D[] orbs = Physics2D.OverlapCircleAll(transform.position, pickupRange, expOrbLayer);
 
         foreach (var orbCollider in orbs)
@@ -32,7 +33,10 @@ public class PlayerExperience : MonoBehaviour
 
     public void AddExp(int amount)
     {
-        currentExp += amount;
+        float expGainRate = playerStats.GetStat(StatType.ExpGainRate);
+        int finalExp = Mathf.RoundToInt(amount * expGainRate);
+
+        currentExp += finalExp;
 
         if (currentExp >= expToNextLevel)
         {
@@ -47,10 +51,5 @@ public class PlayerExperience : MonoBehaviour
         expToNextLevel = Mathf.RoundToInt(expToNextLevel * 1.2f); 
 
         Debug.Log($"레벨업! 현재 레벨: {currentLevel}");
-    }
-
-    public void IncreasePickupRange(float amount)
-    {
-        pickupRange += amount;
     }
 }

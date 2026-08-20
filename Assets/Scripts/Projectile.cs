@@ -4,15 +4,13 @@ public class Projectile : MonoBehaviour, IPoolable
 {
     [SerializeField] private float speed = 10f;
     [SerializeField] private float lifeTime = 3f;
-    [SerializeField] private int damage = 5;
 
+    private float damage;
     private Vector3 direction;
     private float timer;
 
-    public void SetDirection(Vector3 dir)
-    {
-        direction = dir;
-    }
+    public void SetDirection(Vector3 dir) => direction = dir;
+    public void SetDamage(float value) => damage = value;
 
     private void Update()
     {
@@ -27,6 +25,8 @@ public class Projectile : MonoBehaviour, IPoolable
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.CompareTag("Player")) return;
+
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
             damageable.TakeDamage(damage);

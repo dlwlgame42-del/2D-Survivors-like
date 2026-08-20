@@ -3,11 +3,11 @@ using UnityEngine;
 
 public abstract class WeaponBase : MonoBehaviour
 {
-    [Header("공통 스탯")]
-    [SerializeField] protected float fireInterval = 1f;
+    [SerializeField] protected PlayerStats playerStats;
+    [SerializeField] protected float baseFireInterval = 1f;
     [SerializeField] protected float searchRange = 10f;
     [SerializeField] protected LayerMask enemyLayer;
-    [SerializeField] protected int damage = 5;
+    [SerializeField] protected int baseDamage = 5;
 
     [Header("강화")]
     [SerializeField] protected int weaponLevel = 1;
@@ -17,26 +17,57 @@ public abstract class WeaponBase : MonoBehaviour
 
     protected virtual void Update()
     {
+        float attackSpeed = playerStats.GetStat(StatType.AttackSpeed);
+        float actualInterval = baseFireInterval / Mathf.Max(attackSpeed, 0.01f);
+
         fireTimer -= Time.deltaTime;
         if (fireTimer <= 0)
         {
             Attack();
-            fireTimer = fireInterval;
+            fireTimer = actualInterval;
         }
     }
 
     protected abstract void Attack();
 
+    protected float CalculateDamage()
+    {
+        float attackPower = playerStats.GetStat(StatType.AttackPower);
+        float damage = baseDamage + attackPower;
+
+        float critChance = playerStats.GetStat(StatType.CriticalChance);
+        if (Random.value < critChance)
+        {
+            float critMultiplier = playerStats.GetStat(StatType.CriticalDamage);
+            damage *= critMultiplier;
+        }
+
+        return damage;
+    }
+
+    protected void DealDamage(IDamageable target)
+    {
+        float damage = CalculateDamage();
+        target.TakeDamage(damage);
+
+        float lifeSteal = playerStats.GetStat(StatType.LifeSteal);
+        if (Random.value < lifeSteal)
+        {
+            if (playerStats.TryGetComponent<PlayerHealth>(out var health))
+            {
+                health.Heal(1f);
+            }
+        }
+    }
+
     public void LevelUp()
     {
         if (weaponLevel >= MaxWeaponLevel) return;
-
         weaponLevel++;
         OnLevelUp();
     }
 
     protected abstract void OnLevelUp();
-
     public int GetLevel() => weaponLevel;
 
     protected Collider2D[] FindEnemiesInRange(float coneAngle = 360f, Vector2? facingDir = null)
