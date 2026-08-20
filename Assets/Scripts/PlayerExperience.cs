@@ -4,6 +4,7 @@ public class PlayerExperience : MonoBehaviour
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private LayerMask expOrbLayer;
+    [SerializeField] private UpgradeManager upgradeManager;
 
     private int currentExp;
     private int currentLevel = 1;
@@ -48,8 +49,8 @@ public class PlayerExperience : MonoBehaviour
     {
         currentExp -= expToNextLevel;
         currentLevel++;
-        expToNextLevel = Mathf.RoundToInt(expToNextLevel * 1.2f); 
+        expToNextLevel = Mathf.RoundToInt(expToNextLevel * 1.2f);
 
-        Debug.Log($"레벨업! 현재 레벨: {currentLevel}");
+        upgradeManager.ShowUpgradeSelection();
     }
 }

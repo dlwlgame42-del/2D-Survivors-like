@@ -17,7 +17,8 @@ public class PlayerStats : MonoBehaviour
         { StatType.CriticalDamage, 1.5f },  // 치명타피해
         { StatType.PickupRange, 3f },       // 픽업범위
         { StatType.ExpGainRate, 1f },       // 경험치획득량
-        { StatType.AttackRange, 10f }       // 공격범위
+        { StatType.AttackRange, 10f },      // 공격범위
+        { StatType.Luck, 0f }               // 행운
     };
 
     public float GetStat(StatType type)

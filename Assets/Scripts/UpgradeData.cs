@@ -13,14 +13,22 @@ public enum StatType
     CriticalDamage,
     PickupRange,
     ExpGainRate,
-    AttackRange
+    AttackRange,
+    Luck
 }
 public enum UpgradeType
 {
     StatBoost,
     WeaponLevelUp
 }
-
+public enum UpgradeRarity
+{
+    Common,     // 일반
+    Uncommon,   // 고급
+    Rare,       // 희귀
+    Epic,       // 영웅
+    Legendary   // 전설
+}
 [CreateAssetMenu(fileName = "New Upgrade", menuName = "Upgrade/Stat Upgrade")]
 public class UpgradeData : ScriptableObject
 {
@@ -28,6 +36,9 @@ public class UpgradeData : ScriptableObject
     public string upgradeName;
     [TextArea] public string description;
     public Sprite icon;
+
+    [Header("등급")]
+    public UpgradeRarity rarity;
 
     [Header("업그레이드 타입")]
     public UpgradeType upgradeType;
