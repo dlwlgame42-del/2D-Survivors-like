@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Weapon01Projectile : WeaponBase
+public class Weapon01 : WeaponBase
 {
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private int targetCount = 1;
@@ -23,4 +23,9 @@ public class Weapon01Projectile : WeaponBase
             }
         }
     }
+    protected override void OnLevelUp()
+    {
+        targetCount++;
+    }
+
 }

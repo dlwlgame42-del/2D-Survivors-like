@@ -9,6 +9,10 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected LayerMask enemyLayer;
     [SerializeField] protected int damage = 5;
 
+    [Header("강화")]
+    [SerializeField] protected int weaponLevel = 1;
+    protected const int MaxWeaponLevel = 5;
+
     protected float fireTimer;
 
     protected virtual void Update()
@@ -22,6 +26,18 @@ public abstract class WeaponBase : MonoBehaviour
     }
 
     protected abstract void Attack();
+
+    public void LevelUp()
+    {
+        if (weaponLevel >= MaxWeaponLevel) return;
+
+        weaponLevel++;
+        OnLevelUp();
+    }
+
+    protected abstract void OnLevelUp();
+
+    public int GetLevel() => weaponLevel;
 
     protected Collider2D[] FindEnemiesInRange(float coneAngle = 360f, Vector2? facingDir = null)
     {
