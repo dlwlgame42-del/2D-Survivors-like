@@ -8,6 +8,7 @@ public class Projectile : MonoBehaviour, IPoolable
     private float damage;
     private Vector3 direction;
     private float timer;
+    private bool hasHit;
 
     public void SetDirection(Vector3 dir) => direction = dir;
     public void SetDamage(float value) => damage = value;
@@ -26,9 +27,11 @@ public class Projectile : MonoBehaviour, IPoolable
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player")) return;
+        if (hasHit) return;
 
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
+            hasHit = true;
             damageable.TakeDamage(damage);
             ObjectPoolManager.Instance.Release(gameObject);
         }
@@ -37,6 +40,7 @@ public class Projectile : MonoBehaviour, IPoolable
     public void OnGetFromPool()
     {
         timer = lifeTime;
+        hasHit = false;
     }
 
     public void OnReleaseToPool()

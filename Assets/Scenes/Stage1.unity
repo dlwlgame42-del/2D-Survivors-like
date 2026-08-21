@@ -419,6 +419,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   player: {fileID: 1255487304}
   followThreshold: 2
+--- !u!1 &519910142
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 519910143}
+  m_Layer: 3
+  m_Name: WeaponSlot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &519910143
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519910142}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1255487308}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &526494056
 GameObject:
   m_ObjectHideFlags: 0
@@ -888,7 +919,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
   playerStats: {fileID: 1255487314}
-  weaponManager: {fileID: 1255487313}
+  weaponManager: {fileID: 1800980816}
   allUpgrades:
   - {fileID: 11400000, guid: a79f47f284f490e46977ca0b463ac8c9, type: 2}
   - {fileID: 11400000, guid: 2eb92918c5adca94292646cab00203d6, type: 2}
@@ -904,6 +935,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 09cedeeda58ee444484295ce1b71e5c7, type: 2}
   - {fileID: 11400000, guid: 52682553d01df0a4b8cb97d8c24eadee, type: 2}
   - {fileID: 11400000, guid: 98d1428d3208acf4d8055ffce1e3eea4, type: 2}
+  - {fileID: 11400000, guid: e191e7a54bc39d5419a8ff93dd5d0260, type: 2}
   selectionUI: {fileID: 1017312302}
 --- !u!4 &734842513
 Transform:
@@ -1156,60 +1188,6 @@ MonoBehaviour:
   - {fileID: 1423147446}
   - {fileID: 843818779}
   - {fileID: 1925745711}
---- !u!1 &1153519093
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1153519094}
-  - component: {fileID: 1153519095}
-  m_Layer: 0
-  m_Name: Weapon01
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1153519094
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1153519093}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1255487308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1153519095
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1153519093}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c9cc7760e1ac984a849586c3595842c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Weapon01Projectile
-  playerStats: {fileID: 1255487314}
-  baseFireInterval: 1
-  searchRange: 10
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  baseDamage: 5
-  weaponLevel: 1
-  projectilePrefab: {fileID: 283653766913339891, guid: b5729651448b5bb4cbf6a65b85225ca8, type: 3}
-  targetCount: 1
 --- !u!1 &1189196573
 GameObject:
   m_ObjectHideFlags: 0
@@ -1348,7 +1326,6 @@ GameObject:
   - component: {fileID: 1255487309}
   - component: {fileID: 1255487312}
   - component: {fileID: 1255487314}
-  - component: {fileID: 1255487313}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -1456,7 +1433,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 613419861}
-  - {fileID: 1153519094}
+  - {fileID: 519910143}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1255487309
@@ -1555,19 +1532,6 @@ MonoBehaviour:
     m_Bits: 512
   upgradeManager: {fileID: 734842512}
   expToNextLevel: 10
---- !u!114 &1255487313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1255487304}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e838c74cdf653ed4987a6eeab8ef81bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponManager
-  weaponSlot: {fileID: 1153519094}
 --- !u!114 &1255487314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1988,6 +1952,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1666792641}
   m_CullTransparentMesh: 1
+--- !u!1 &1800980814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1800980815}
+  - component: {fileID: 1800980816}
+  m_Layer: 3
+  m_Name: WeaponManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1800980815
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800980814}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1800980816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800980814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e838c74cdf653ed4987a6eeab8ef81bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponManager
+  weaponSlot: {fileID: 519910143}
+  playerStats: {fileID: 1255487314}
+  testWeaponPrefab: {fileID: 6105767289424826037, guid: 6b507912093e47240a6ba9d12fbdce25, type: 3}
 --- !u!1 &1887282930
 GameObject:
   m_ObjectHideFlags: 0
@@ -2564,6 +2575,7 @@ SceneRoots:
   - {fileID: 73614680}
   - {fileID: 1255487308}
   - {fileID: 725444267}
+  - {fileID: 1800980815}
   - {fileID: 185067494}
   - {fileID: 727202100}
   - {fileID: 2081453070}

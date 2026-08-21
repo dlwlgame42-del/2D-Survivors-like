@@ -8,6 +8,7 @@ public class Weapon01 : WeaponBase
     protected override void Attack()
     {
         var targets = FindNearestEnemies(targetCount);
+        Debug.Log($"발사 대상 수: {targets.Count} (targetCount: {targetCount})");
 
         foreach (var target in targets)
         {
@@ -27,6 +28,7 @@ public class Weapon01 : WeaponBase
     protected override void OnLevelUp()
     {
         targetCount++;
+        Debug.Log($"targetCount 증가: {targetCount}");
     }
 
 }
