@@ -64,7 +64,6 @@ public abstract class WeaponBase : MonoBehaviour
     {
         if (weaponLevel >= MaxWeaponLevel) return;
         weaponLevel++;
-        Debug.Log($"무기 레벨업: {weaponLevel}");
         OnLevelUp();
     }
 

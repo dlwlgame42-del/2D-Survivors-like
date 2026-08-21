@@ -867,13 +867,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b74564b4b39d9047bd133da3f564a72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyTypes:
+  enemyTiers:
   - prefab: {fileID: 1322203743080215829, guid: 83c039d473288444b9649b464760e909, type: 3}
-    spawnCount: 10
-    prewarmCount: 50
+    minCount: 4
+    increasePerTick: 1
+    maxCount: 10
+    prewarmCount: 30
+    currentCount: 0
+  increaseInterval: 10
   spawnInterval: 3
   spawnMargin: 1
   cam: {fileID: 519420031}
+  gameTimer: {fileID: 2077683101}
 --- !u!4 &727202100
 Transform:
   m_ObjectHideFlags: 0
@@ -2608,8 +2613,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081453067}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.000061035156, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2724,12 +2729,12 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
+  - {fileID: 725444267}
   - {fileID: 73614680}
   - {fileID: 1255487308}
-  - {fileID: 725444267}
   - {fileID: 1800980815}
-  - {fileID: 185067494}
   - {fileID: 727202100}
-  - {fileID: 2081453070}
   - {fileID: 734842513}
   - {fileID: 2112206422}
+  - {fileID: 2081453070}
+  - {fileID: 185067494}
