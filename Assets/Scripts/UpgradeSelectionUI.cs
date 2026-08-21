@@ -24,7 +24,7 @@ public class UpgradeSelectionUI : MonoBehaviour
             if (i < choices.Count)
             {
                 var (data, rarity) = choices[i];
-                choiceTexts[i].text = $"[{rarity}] {data.upgradeName}\n{data.description}";
+                choiceTexts[i].text = $"[{rarity}]\n\n{data.upgradeName}\n\n{data.description}";
 
                 choiceButtons[i].onClick.RemoveAllListeners();
                 choiceButtons[i].onClick.AddListener(() => Select(data, rarity));
