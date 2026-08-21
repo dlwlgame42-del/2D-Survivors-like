@@ -21,6 +21,16 @@ public class PlayerStats : MonoBehaviour
         { StatType.Luck, 0f }               // 행운
     };
 
+    private static readonly Dictionary<StatType, float> statCaps = new Dictionary<StatType, float>()
+    {
+        { StatType.DodgeChance, 0.7f },      // 회피 70%
+        { StatType.LifeSteal, 0.5f },        // 흡혈 50%
+        { StatType.CriticalChance, 0.8f },   // 치명타확률 80%
+        { StatType.Luck, 2f },               // 행운 200%
+        { StatType.AttackRange, 40f },       // 공격범위 400%
+        { StatType.PickupRange, 12f }        // 픽업범위 400%
+    };
+
     public float GetStat(StatType type)
     {
         return stats.TryGetValue(type, out float value) ? value : 0f;
@@ -29,10 +39,29 @@ public class PlayerStats : MonoBehaviour
     public void AddStat(StatType type, float amount)
     {
         stats[type] += amount;
+        ClampStat(type);
     }
 
     public void MultiplyStat(StatType type, float multiplier)
     {
         stats[type] *= multiplier;
+        ClampStat(type);
+    }
+
+    private void ClampStat(StatType type)
+    {
+        if (statCaps.TryGetValue(type, out float cap))
+        {
+            stats[type] = Mathf.Min(stats[type], cap);
+        }
+    }
+
+    public bool IsStatCapped(StatType type)
+    {
+        if (statCaps.TryGetValue(type, out float cap))
+        {
+            return stats[type] >= cap;
+        }
+        return false;
     }
 }

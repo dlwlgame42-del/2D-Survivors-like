@@ -7,65 +7,62 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private WeaponManager weaponManager;
     [SerializeField] private List<UpgradeData> allUpgrades;
-
     [SerializeField] private UpgradeSelectionUI selectionUI;
 
     public void ShowUpgradeSelection()
     {
-        Time.timeScale = 0f; // 일시정지
-
-        List<UpgradeData> choices = RollUpgrades(3);
+        Time.timeScale = 0f;
+        var choices = RollUpgrades(3);
         selectionUI.Show(choices, OnUpgradeSelected);
     }
 
-    private void OnUpgradeSelected(UpgradeData selected)
+    private void OnUpgradeSelected(UpgradeData data, UpgradeRarity rarity)
     {
-        ApplyUpgrade(selected);
-        Time.timeScale = 1f; // 재개
+        ApplyUpgrade(data, rarity);
+        Time.timeScale = 1f;
     }
 
-    private List<UpgradeData> RollUpgrades(int count)
+    private List<(UpgradeData data, UpgradeRarity rarity)> RollUpgrades(int count)
     {
         float luck = playerStats.GetStat(StatType.Luck);
         var weights = RarityWeightTable.GetWeights(luck);
 
-        List<UpgradeData> result = new List<UpgradeData>();
-        List<UpgradeData> pool = new List<UpgradeData>(allUpgrades);
+        var result = new List<(UpgradeData, UpgradeRarity)>();
+        var pool = new List<UpgradeData>(allUpgrades);
 
         for (int i = 0; i < count && pool.Count > 0; i++)
         {
-            UpgradeData picked = PickWeightedRandom(pool, weights);
-            result.Add(picked);
-            pool.Remove(picked); // 중복 방지
+            UpgradeData picked = pool[Random.Range(0, pool.Count)];
+            UpgradeRarity rolledRarity = RollRarity(weights);
+
+            result.Add((picked, rolledRarity));
+            pool.Remove(picked);
         }
 
         return result;
     }
 
-    private UpgradeData PickWeightedRandom(List<UpgradeData> pool, Dictionary<UpgradeRarity, float> weights)
+    private UpgradeRarity RollRarity(Dictionary<UpgradeRarity, float> weights)
     {
-        float totalWeight = pool.Sum(u => weights[u.rarity]);
+        float totalWeight = weights.Values.Sum();
         float roll = Random.Range(0f, totalWeight);
 
         float cumulative = 0f;
-        foreach (var upgrade in pool)
+        foreach (var pair in weights)
         {
-            cumulative += weights[upgrade.rarity];
-            if (roll <= cumulative)
-            {
-                return upgrade;
-            }
+            cumulative += pair.Value;
+            if (roll <= cumulative) return pair.Key;
         }
 
-        return pool[pool.Count - 1]; // 안전장치
+        return UpgradeRarity.Common;
     }
 
-    public void ApplyUpgrade(UpgradeData upgrade)
+    public void ApplyUpgrade(UpgradeData upgrade, UpgradeRarity rarity)
     {
         switch (upgrade.upgradeType)
         {
             case UpgradeType.StatBoost:
-                ApplyStatBoost(upgrade);
+                ApplyStatBoost(upgrade, rarity);
                 break;
 
             case UpgradeType.WeaponLevelUp:
@@ -74,16 +71,18 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
-    private void ApplyStatBoost(UpgradeData upgrade)
+    private void ApplyStatBoost(UpgradeData upgrade, UpgradeRarity rarity)
     {
+        float amount = upgrade.GetAmount(rarity);
+
         if (upgrade.isPercentage)
         {
             float current = playerStats.GetStat(upgrade.targetStat);
-            playerStats.AddStat(upgrade.targetStat, current * upgrade.amount);
+            playerStats.AddStat(upgrade.targetStat, current * amount);
         }
         else
         {
-            playerStats.AddStat(upgrade.targetStat, upgrade.amount);
+            playerStats.AddStat(upgrade.targetStat, amount);
         }
     }
 }

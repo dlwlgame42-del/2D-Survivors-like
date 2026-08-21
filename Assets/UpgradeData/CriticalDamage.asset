@@ -10,13 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c70f4a7e522ae2f4e9b0755bff2785fd, type: 3}
-  m_Name: MoveSpeed_3
+  m_Name: CriticalDamage
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\uC774\uB3D9 \uC18D\uB3C4"
+  upgradeName: "\uCE58\uBA85\uD0C0\uD53C\uD574"
   description: 
   icon: {fileID: 0}
-  rarity: 2
   upgradeType: 0
-  targetStat: 1
-  amount: 15
-  isPercentage: 0
+  targetStat: 9
+  isPercentage: 1
+  rarityValues:
+  - rarity: 0
+    amount: 0.1
+  - rarity: 1
+    amount: 0.2
+  - rarity: 2
+    amount: 0.35
+  - rarity: 3
+    amount: 0.5
+  - rarity: 4
+    amount: 0.75

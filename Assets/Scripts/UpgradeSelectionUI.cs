@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class UpgradeSelectionUI : MonoBehaviour
 {
@@ -10,9 +11,9 @@ public class UpgradeSelectionUI : MonoBehaviour
     [SerializeField] private Button[] choiceButtons;
     [SerializeField] private TextMeshProUGUI[] choiceTexts;
 
-    private Action<UpgradeData> onSelected;
+    private Action<UpgradeData, UpgradeRarity> onSelected;
 
-    public void Show(List<UpgradeData> choices, Action<UpgradeData> callback)
+    public void Show(List<(UpgradeData data, UpgradeRarity rarity)> choices, Action<UpgradeData, UpgradeRarity> callback)
     {
 
         onSelected = callback;
@@ -22,11 +23,11 @@ public class UpgradeSelectionUI : MonoBehaviour
         {
             if (i < choices.Count)
             {
-                UpgradeData data = choices[i];
-                choiceTexts[i].text = $"[{data.rarity}]\n\n {data.upgradeName}\n\n{data.description}";
+                var (data, rarity) = choices[i];
+                choiceTexts[i].text = $"[{rarity}] {data.upgradeName}\n{data.description}";
 
                 choiceButtons[i].onClick.RemoveAllListeners();
-                choiceButtons[i].onClick.AddListener(() => Select(data));
+                choiceButtons[i].onClick.AddListener(() => Select(data, rarity));
                 choiceButtons[i].gameObject.SetActive(true);
             }
             else
@@ -36,9 +37,9 @@ public class UpgradeSelectionUI : MonoBehaviour
         }
     }
 
-    private void Select(UpgradeData data)
+    private void Select(UpgradeData data, UpgradeRarity rarity)
     {
         panel.SetActive(false);
-        onSelected?.Invoke(data);
+        onSelected?.Invoke(data, rarity);
     }
 }

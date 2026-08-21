@@ -10,13 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c70f4a7e522ae2f4e9b0755bff2785fd, type: 3}
-  m_Name: MoveSpeed_4
+  m_Name: LifeSteal
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\uC774\uB3D9 \uC18D\uB3C4"
+  upgradeName: "\uD761\uD608\uD655\uB960"
   description: 
   icon: {fileID: 0}
-  rarity: 3
   upgradeType: 0
-  targetStat: 1
-  amount: 20
-  isPercentage: 0
+  targetStat: 7
+  isPercentage: 1
+  rarityValues:
+  - rarity: 0
+    amount: 0.02
+  - rarity: 1
+    amount: 0.04
+  - rarity: 2
+    amount: 0.07
+  - rarity: 3
+    amount: 0.1
+  - rarity: 4
+    amount: 0.15

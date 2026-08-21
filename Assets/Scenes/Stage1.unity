@@ -891,15 +891,19 @@ MonoBehaviour:
   weaponManager: {fileID: 1255487313}
   allUpgrades:
   - {fileID: 11400000, guid: a79f47f284f490e46977ca0b463ac8c9, type: 2}
-  - {fileID: 11400000, guid: d9f2203c33b94914d8fe52b5b5b44cb2, type: 2}
-  - {fileID: 11400000, guid: 440bbf5898b34a04d9581a640bd0c23d, type: 2}
-  - {fileID: 11400000, guid: 620659b4971f970409fbadc2feecc34b, type: 2}
-  - {fileID: 11400000, guid: 86aefbc006a57b84fad151ef28df8e51, type: 2}
+  - {fileID: 11400000, guid: 2eb92918c5adca94292646cab00203d6, type: 2}
+  - {fileID: 11400000, guid: ed41cdaa9eb17024eb36bf26a81bc558, type: 2}
+  - {fileID: 11400000, guid: 1a895f6bd1368344497b105c921f7b8e, type: 2}
+  - {fileID: 11400000, guid: 2ad58e2dad9243f42b868c4d943558d6, type: 2}
   - {fileID: 11400000, guid: 911ee0054f841b44bb0b65ec974c5510, type: 2}
-  - {fileID: 11400000, guid: 6ba4d533f3949d04093ca2eaaf4044fc, type: 2}
-  - {fileID: 11400000, guid: 65f317c6f5f6f0c45bb8bc591d8e7d3e, type: 2}
-  - {fileID: 11400000, guid: 3a6c42098de3eb54ba01888d575dde92, type: 2}
-  - {fileID: 11400000, guid: 2a9f5502aa70ec2408abf5d8005a0740, type: 2}
+  - {fileID: 11400000, guid: a73a0f7157e433648af2b904fe03e98f, type: 2}
+  - {fileID: 11400000, guid: 924b3bf0b40fbd748958ec5ecbe50d1b, type: 2}
+  - {fileID: 11400000, guid: 89884853bbd4c9d4981a6db0745b03d2, type: 2}
+  - {fileID: 11400000, guid: 5bad6e0198783014c8e9be808c8d5dde, type: 2}
+  - {fileID: 11400000, guid: 822672d1661b5cb418dbdb4e4ded2734, type: 2}
+  - {fileID: 11400000, guid: 09cedeeda58ee444484295ce1b71e5c7, type: 2}
+  - {fileID: 11400000, guid: 52682553d01df0a4b8cb97d8c24eadee, type: 2}
+  - {fileID: 11400000, guid: 98d1428d3208acf4d8055ffce1e3eea4, type: 2}
   selectionUI: {fileID: 1017312302}
 --- !u!4 &734842513
 Transform:

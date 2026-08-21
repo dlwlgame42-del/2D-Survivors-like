@@ -10,13 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c70f4a7e522ae2f4e9b0755bff2785fd, type: 3}
-  m_Name: AttackPower_5
+  m_Name: HealthRegen
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\uACF5\uACA9\uB825"
+  upgradeName: "\uCCB4\uB825\uC7AC\uC0DD"
   description: 
   icon: {fileID: 0}
-  rarity: 4
   upgradeType: 0
-  targetStat: 0
-  amount: 5
+  targetStat: 6
   isPercentage: 0
+  rarityValues:
+  - rarity: 0
+    amount: 0.2
+  - rarity: 1
+    amount: 0.5
+  - rarity: 2
+    amount: 1
+  - rarity: 3
+    amount: 2
+  - rarity: 4
+    amount: 3
