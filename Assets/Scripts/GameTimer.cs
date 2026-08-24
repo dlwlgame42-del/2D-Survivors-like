@@ -6,11 +6,14 @@ public class GameTimer : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timerText;
 
     private float elapsedTime;
+    private bool isRunning = true;
 
     public float ElapsedTime => elapsedTime;
 
     private void Update()
     {
+        if (!isRunning) return;
+
         elapsedTime += Time.deltaTime;
         UpdateTimerText();
     }
@@ -22,5 +25,10 @@ public class GameTimer : MonoBehaviour
         int seconds = totalSeconds % 60;
 
         timerText.text = $"{minutes}:{seconds:00}";
+    }
+
+    public void SetVisible(bool visible)
+    {
+        timerText.gameObject.SetActive(visible);
     }
 }
