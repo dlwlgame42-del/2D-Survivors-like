@@ -5,6 +5,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private float invincibleDuration = 0.2f;
+    [SerializeField] private GameOverManager gameOverManager;
 
     [Header("UI")]
     [SerializeField] private Slider healthSlider;
@@ -12,6 +13,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private float currentHealth;
     private float invincibleTimer;
     private float regenTimer;
+    private bool isDead;
 
     private void Awake()
     {
@@ -31,6 +33,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private void HandleRegen()
     {
+        if (isDead) return;
+
         float regenPerSecond = playerStats.GetStat(StatType.HealthRegen);
         if (regenPerSecond <= 0) return;
 
@@ -43,7 +47,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     }
     public void TakeDamage(float amount)
     {
-        if (invincibleTimer > 0) return;
+        if (isDead || invincibleTimer > 0) return;
 
         // 회피
         float dodgeChance = playerStats.GetStat(StatType.DodgeChance);
@@ -70,6 +74,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public void Heal(float amount)
     {
+        if (isDead) return;
+
         float maxHealth = playerStats.GetStat(StatType.MaxHealth);
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
         UpdateSlider();
@@ -84,7 +90,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private void Die()
     {
-        Debug.Log("플레이어 사망");
-        // 게임오버 처리, 애니메이션, UI 연결 등은 여기에 추가
+        if (isDead) return;
+        isDead = true;
+
+        gameOverManager.ShowGameOver();
     }
 }

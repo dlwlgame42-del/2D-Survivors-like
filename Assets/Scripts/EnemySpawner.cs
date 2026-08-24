@@ -53,7 +53,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void IncreaseCurrentTier()
     {
-        if (unlockedTierIndex >= enemyTiers.Count) return; // 모든 적이 이미 최대치
+        if (unlockedTierIndex >= enemyTiers.Count) return;
 
         EnemyTier current = enemyTiers[unlockedTierIndex];
         current.currentCount += current.increasePerTick;
@@ -67,11 +67,8 @@ public class EnemySpawner : MonoBehaviour
             if (unlockedTierIndex < enemyTiers.Count)
             {
                 enemyTiers[unlockedTierIndex].currentCount = enemyTiers[unlockedTierIndex].minCount;
-                Debug.Log($"다음 적 등장: {enemyTiers[unlockedTierIndex].prefab.name}");
             }
         }
-
-        Debug.Log($"{current.prefab.name} 마리수 증가: {current.currentCount}");
     }
 
     private IEnumerator SpawnRoutine()
@@ -85,7 +82,6 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnWave()
     {
-        // 현재 활성화된(unlockedTierIndex까지) 적들을 각자의 currentCount만큼 스폰
         for (int i = 0; i <= unlockedTierIndex && i < enemyTiers.Count; i++)
         {
             EnemyTier tier = enemyTiers[i];
