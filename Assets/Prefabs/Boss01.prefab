@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 870143344742043548}
   - component: {fileID: 4841023269715225071}
   - component: {fileID: 4806766810699632343}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boss01
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
