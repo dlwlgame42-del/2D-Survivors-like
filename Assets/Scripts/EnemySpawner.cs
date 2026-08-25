@@ -8,6 +8,12 @@ public class EnemySpawner : MonoBehaviour
     [Header("적")]
     [SerializeField] private List<EnemyTier> enemyTiers = new List<EnemyTier>();
 
+    [Header("보스")]
+    [SerializeField] private GameObject bossPrefab;
+    [SerializeField] private float bossSpawnDelay = 5f;
+
+    private bool bossSpawned = false;
+
     [Header("증가 주기")]
     [SerializeField] private float increaseInterval = 30f;
 
@@ -49,6 +55,8 @@ public class EnemySpawner : MonoBehaviour
             increaseTimer -= increaseInterval;
             IncreaseCurrentTier();
         }
+
+        CheckBossSpawnCondition();
     }
 
     private void IncreaseCurrentTier()
@@ -62,7 +70,6 @@ public class EnemySpawner : MonoBehaviour
         {
             current.currentCount = current.maxCount;
 
-            // 다음 적으로 넘어감
             unlockedTierIndex++;
             if (unlockedTierIndex < enemyTiers.Count)
             {
@@ -92,6 +99,29 @@ public class EnemySpawner : MonoBehaviour
                 ObjectPoolManager.Instance.Get(tier.prefab, spawnPos, Quaternion.identity);
             }
         }
+    }
+    private void CheckBossSpawnCondition()
+    {
+        if (bossSpawned) return;
+
+        bool allTiersMaxed = unlockedTierIndex >= enemyTiers.Count - 1
+            && enemyTiers[enemyTiers.Count - 1].currentCount >= enemyTiers[enemyTiers.Count - 1].maxCount;
+
+        if (allTiersMaxed)
+        {
+            bossSpawned = true;
+            StartCoroutine(SpawnBossAfterDelay());
+        }
+    }
+
+    private IEnumerator SpawnBossAfterDelay()
+    {
+        yield return new WaitForSeconds(bossSpawnDelay);
+
+        Vector3 spawnPos = GetRandomEdgePosition();
+        ObjectPoolManager.Instance.Get(bossPrefab, spawnPos, Quaternion.identity);
+
+        StopAllCoroutines();
     }
 
     private Vector3 GetRandomEdgePosition()
