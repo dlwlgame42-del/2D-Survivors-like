@@ -26,4 +26,9 @@ public class WeaponManager : MonoBehaviour
     {
         currentWeapon?.LevelUp();
     }
+
+    public int GetCurrentWeaponLevel()
+    {
+        return currentWeapon != null ? currentWeapon.GetLevel() : 0;
+    }
 }
