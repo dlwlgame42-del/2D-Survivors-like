@@ -10,6 +10,11 @@ public class PlayerExperience : MonoBehaviour
     private int currentLevel = 1;
     [SerializeField] private int expToNextLevel = 10;
 
+    public int CurrentExp => currentExp;
+    public int ExpToNextLevel => expToNextLevel;
+    public int CurrentLevel => currentLevel;
+    public float ExpRatio => (float)currentExp / expToNextLevel;
+
     private void Update()
     {
         DetectNearbyOrbs();
