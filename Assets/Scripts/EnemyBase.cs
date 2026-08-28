@@ -52,13 +52,26 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     {
         if (expOrbPrefab == null) return;
 
-        GameObject orb = ObjectPoolManager.Instance.Get(expOrbPrefab, transform.position, Quaternion.identity);
+        Vector3 spawnPos = GetClampedPosition(transform.position);
+        GameObject orb = ObjectPoolManager.Instance.Get(expOrbPrefab, spawnPos, Quaternion.identity);
 
         if (orb.TryGetComponent<ExpOrb>(out var expOrb))
         {
             expOrb.SetAmount(expAmount);
         }
     }
+
+    private Vector3 GetClampedPosition(Vector3 pos)
+    {
+        StageData stageData = StageManager.Instance.CurrentStageData;
+        float margin = 2f;
+
+        float x = Mathf.Clamp(pos.x, stageData.LimitMin.x + margin, stageData.LimitMax.x - margin);
+        float y = Mathf.Clamp(pos.y, stageData.LimitMin.y + margin, stageData.LimitMax.y - margin);
+
+        return new Vector3(x, y, pos.z);
+    }
+
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.TryGetComponent<IDamageable>(out var damageable))
