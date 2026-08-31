@@ -2531,7 +2531,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.7529413, b: 0.7960785, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2960,23 +2960,23 @@ MonoBehaviour:
   - prefab: {fileID: 1322203743080215829, guid: 83c039d473288444b9649b464760e909, type: 3}
     minCount: 4
     increasePerTick: 1
-    maxCount: 10
+    maxCount: 4
     prewarmCount: 30
     currentCount: 0
   - prefab: {fileID: 8982260919118251185, guid: cef860e07b1f3f742b866f5734af6851, type: 3}
     minCount: 1
     increasePerTick: 1
-    maxCount: 3
+    maxCount: 1
     prewarmCount: 10
     currentCount: 0
   - prefab: {fileID: 7743028135738718977, guid: 3432c9b87b0a3e245a3d54e2d79ddcfe, type: 3}
     minCount: 2
     increasePerTick: 1
-    maxCount: 4
+    maxCount: 2
     prewarmCount: 15
     currentCount: 0
-  bossPrefab: {fileID: 1255204908088285537, guid: 5f2a3cbf6b4af104c966a0ef24cdf135, type: 3}
-  bossSpawnDelay: 30
+  bossPrefab: {fileID: 8272632017258389425, guid: 5f2a3cbf6b4af104c966a0ef24cdf135, type: 3}
+  bossSpawnDelay: 0
   increaseInterval: 10
   spawnInterval: 3
   spawnMargin: 1
@@ -3156,7 +3156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6273585, g: 0.8574242, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
