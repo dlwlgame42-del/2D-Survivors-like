@@ -112,7 +112,7 @@ MonoBehaviour:
   expOrbPrefab: {fileID: 6640939284025890559, guid: 7a03a1f4ef1f6ff44a9a2c621a839f3a, type: 3}
   expAmount: 30
   healthBarCanvasPrefab: {fileID: 1266395743293435428, guid: 15e230a2ff65e774fba4bf0322e57d13, type: 3}
-  healthBarOffset: {x: 0, y: 2, z: 0}
+  healthBarOffset: {x: 0, y: 2.5, z: 0}
   patternInterval: 4
   bulletPrefab: {fileID: 3362463235541512338, guid: fcd0613db18b6514ea8a46f4b14b025d, type: 3}
   enemyProjectilePrefab: {fileID: 7743028135738718977, guid: 3432c9b87b0a3e245a3d54e2d79ddcfe, type: 3}
