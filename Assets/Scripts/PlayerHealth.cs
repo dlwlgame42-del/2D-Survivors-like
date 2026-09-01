@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
@@ -10,15 +11,27 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [Header("UI")]
     [SerializeField] private Slider healthSlider;
 
+    [Header("피격 효과")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Color hitColor = Color.red;
+    [SerializeField] private float hitFlashDuration = 0.15f;
+
     private float currentHealth;
     private float invincibleTimer;
     private float regenTimer;
     private bool isDead;
+    private Color originalColor;
+    private Coroutine flashCoroutine;
 
     private void Awake()
     {
         currentHealth = playerStats.GetStat(StatType.MaxHealth);
         UpdateSlider();
+
+        if (spriteRenderer != null)
+        {
+            originalColor = spriteRenderer.color;
+        }
     }
 
     private void Update()
@@ -39,7 +52,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (regenPerSecond <= 0) return;
 
         regenTimer += Time.deltaTime;
-        if (regenTimer >= 1f) // 1초마다 재생량만큼 회복
+        if (regenTimer >= 1f)
         {
             regenTimer -= 1f;
             Heal(regenPerSecond);
@@ -49,7 +62,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         if (isDead || invincibleTimer > 0) return;
 
-        // 회피
         float dodgeChance = playerStats.GetStat(StatType.DodgeChance);
         if (Random.value < dodgeChance)
         {
@@ -57,19 +69,37 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             return;
         }
 
-        // 방어력
         float defense = playerStats.GetStat(StatType.Defense);
         float finalDamage = Mathf.Max(amount - defense, 1f);
 
-        currentHealth -= amount;
+        currentHealth -= finalDamage;
         invincibleTimer = invincibleDuration;
 
         UpdateSlider();
+        PlayHitFlash();
 
         if (currentHealth <= 0)
         {
             Die();
         }
+    }
+
+    private void PlayHitFlash()
+    {
+        if (spriteRenderer == null) return;
+
+        if (flashCoroutine != null)
+        {
+            StopCoroutine(flashCoroutine);
+        }
+        flashCoroutine = StartCoroutine(HitFlashRoutine());
+    }
+
+    private IEnumerator HitFlashRoutine()
+    {
+        spriteRenderer.color = hitColor;
+        yield return new WaitForSeconds(hitFlashDuration);
+        spriteRenderer.color = originalColor;
     }
 
     public void Heal(float amount)
