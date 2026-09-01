@@ -10,9 +10,9 @@ public class PlayerStats : MonoBehaviour
         { StatType.AttackSpeed, 1f },       // 공격속도
         { StatType.MaxHealth, 100f },       // 최대체력
         { StatType.Defense, 0f },           // 방어력
-        { StatType.DodgeChance, 0f },       // 회피확률
+        { StatType.DodgeChance, 0.01f },    // 회피확률
         { StatType.HealthRegen, 0f },       // 체력재생
-        { StatType.LifeSteal, 0f },         // 흡혈확률
+        { StatType.LifeSteal, 0.01f },      // 흡혈확률
         { StatType.CriticalChance, 0.05f }, // 치명타확률
         { StatType.CriticalDamage, 1.5f },  // 치명타피해
         { StatType.PickupRange, 3f },       // 픽업범위

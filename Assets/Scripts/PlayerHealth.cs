@@ -16,6 +16,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private Color hitColor = Color.red;
     [SerializeField] private float hitFlashDuration = 0.15f;
 
+    [Header("플로팅 텍스트")]
+    [SerializeField] private GameObject floatingTextPrefab;
+    [SerializeField] private Vector3 healOffset = new Vector3(0.5f, 0.5f, 0);
+    [SerializeField] private Vector3 dodgeOffset = new Vector3(-0.5f, 0.5f, 0);
+
     private float currentHealth;
     private float invincibleTimer;
     private float regenTimer;
@@ -31,6 +36,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (spriteRenderer != null)
         {
             originalColor = spriteRenderer.color;
+        }
+
+        if (floatingTextPrefab != null)
+        {
+            ObjectPoolManager.Instance.Prewarm(floatingTextPrefab, 10);
         }
     }
 
@@ -65,7 +75,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         float dodgeChance = playerStats.GetStat(StatType.DodgeChance);
         if (Random.value < dodgeChance)
         {
-            Debug.Log("회피!");
+            ShowFloatingText("회피", Color.cyan, dodgeOffset);
             return;
         }
 
@@ -107,8 +117,28 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (isDead) return;
 
         float maxHealth = playerStats.GetStat(StatType.MaxHealth);
+        float before = currentHealth;
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
         UpdateSlider();
+
+        float actualHealed = currentHealth - before;
+        if (actualHealed > 0)
+        {
+            ShowFloatingText($"+{actualHealed:0}", Color.green, healOffset);
+        }
+    }
+
+    private void ShowFloatingText(string text, Color color, Vector3 offset)
+    {
+        if (floatingTextPrefab == null) return;
+
+        Vector3 spawnPos = transform.position + offset;
+        GameObject textObj = ObjectPoolManager.Instance.Get(floatingTextPrefab, spawnPos, Quaternion.identity);
+
+        if (textObj.TryGetComponent<FloatingText>(out var floatingText))
+        {
+            floatingText.Setup(text, color);
+        }
     }
 
     private void UpdateSlider()
