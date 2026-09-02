@@ -12,6 +12,15 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     [SerializeField] protected GameObject expOrbPrefab;
     [SerializeField] protected int expAmount = 1;
 
+    [Header("비주얼 애니메이션")]
+    [SerializeField] protected SpriteRenderer spriteRenderer;
+    [SerializeField] protected float bobSpeed = 8f;
+    [SerializeField] protected float bobAmount = 0.05f; // 위아래로 흔들리는 정도
+    [SerializeField] protected float tiltAmount = 5f;   // 좌우로 살짝 기울어지는 각도
+
+    private Vector3 baseLocalPos;
+    private float bobTimer;
+
     protected float currentHealth;
     protected Transform target;
 
