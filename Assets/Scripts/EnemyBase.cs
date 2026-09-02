@@ -15,8 +15,8 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     [Header("비주얼 애니메이션")]
     [SerializeField] protected SpriteRenderer spriteRenderer;
     [SerializeField] protected float bobSpeed = 8f;
-    [SerializeField] protected float bobAmount = 0.05f; // 위아래로 흔들리는 정도
-    [SerializeField] protected float tiltAmount = 5f;   // 좌우로 살짝 기울어지는 각도
+    [SerializeField] protected float bobAmount = 0.05f;
+    [SerializeField] protected float tiltAmount = 5f;
 
     private Vector3 baseLocalPos;
     private float bobTimer;
@@ -27,6 +27,11 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     protected virtual void Awake()
     {
         target = GameObject.FindGameObjectWithTag("Player")?.transform;
+
+        if (spriteRenderer != null)
+        {
+            baseLocalPos = spriteRenderer.transform.localPosition;
+        }
     }
 
     protected virtual void Update()
@@ -40,6 +45,26 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 
         Vector3 dir = (target.position - transform.position).normalized;
         transform.position += dir * moveSpeed * Time.deltaTime;
+
+        UpdateVisual(dir);
+    }
+
+    protected void UpdateVisual(Vector3 moveDir)
+    {
+        if (spriteRenderer == null) return;
+
+        if (Mathf.Abs(moveDir.x) > 0.01f)
+        {
+            spriteRenderer.flipX = moveDir.x > 0;
+        }
+
+        bobTimer += Time.deltaTime * bobSpeed;
+
+        float bobOffset = Mathf.Sin(bobTimer) * bobAmount;
+        float tilt = Mathf.Sin(bobTimer) * tiltAmount;
+
+        spriteRenderer.transform.localPosition = baseLocalPos + new Vector3(0, bobOffset, 0);
+        spriteRenderer.transform.localRotation = Quaternion.Euler(0, 0, tilt);
     }
 
     public virtual void TakeDamage(float amount)

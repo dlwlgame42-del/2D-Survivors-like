@@ -167,7 +167,7 @@ public class Boss01 : EnemyBase
             yield return new WaitForSeconds(0.3f);
 
             float dashTime = 0.25f;
-            float dashSpeed = 20f;
+            float dashSpeed = 15f;
             float elapsed = 0f;
 
             while (elapsed < dashTime)
@@ -177,7 +177,7 @@ public class Boss01 : EnemyBase
                 yield return null;
             }
 
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.5f);
         }
     }
 

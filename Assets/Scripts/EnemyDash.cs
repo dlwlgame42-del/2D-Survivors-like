@@ -4,7 +4,7 @@ public class EnemyDash : EnemyBase
 {
     [Header("대시 설정")]
     [SerializeField] private float idleDuration = 1f;
-    [SerializeField] private float dashSpeed = 15f;
+    [SerializeField] private float dashSpeed = 12f;
     [SerializeField] private float dashDuration = 0.3f;
 
     private enum DashState { Idle, Charging, Dashing }
@@ -23,12 +23,14 @@ public class EnemyDash : EnemyBase
         if (target == null) return;
 
         stateTimer -= Time.deltaTime;
+        Vector3 currentMoveDir = Vector3.zero;
 
         switch (state)
         {
             case DashState.Idle:
                 Vector3 dir = (target.position - transform.position).normalized;
                 transform.position += dir * moveSpeed * Time.deltaTime;
+                currentMoveDir = dir;
 
                 if (stateTimer <= 0)
                 {
@@ -39,6 +41,8 @@ public class EnemyDash : EnemyBase
                 break;
 
             case DashState.Charging:
+                currentMoveDir = dashDirection;
+
                 if (stateTimer <= 0)
                 {
                     state = DashState.Dashing;
@@ -48,6 +52,7 @@ public class EnemyDash : EnemyBase
 
             case DashState.Dashing:
                 transform.position += dashDirection * dashSpeed * Time.deltaTime;
+                currentMoveDir = dashDirection;
 
                 if (stateTimer <= 0)
                 {
@@ -56,5 +61,7 @@ public class EnemyDash : EnemyBase
                 }
                 break;
         }
+
+        UpdateVisual(currentMoveDir);
     }
 }

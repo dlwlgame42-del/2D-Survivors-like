@@ -33,6 +33,8 @@ public class EnemyProjectile : EnemyBase
         {
             transform.position -= dir * moveSpeed * Time.deltaTime;
         }
+
+        UpdateVisual(dir);
     }
 
     private void HandleAttack()
