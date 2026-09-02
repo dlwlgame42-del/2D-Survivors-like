@@ -133,6 +133,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (floatingTextPrefab == null) return;
 
         Vector3 spawnPos = transform.position + offset;
+
         GameObject textObj = ObjectPoolManager.Instance.Get(floatingTextPrefab, spawnPos, Quaternion.identity);
 
         if (textObj.TryGetComponent<FloatingText>(out var floatingText))

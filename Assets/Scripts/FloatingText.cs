@@ -8,21 +8,23 @@ public class FloatingText : MonoBehaviour, IPoolable
     [SerializeField] private float floatSpeed = 1.5f;
     [SerializeField] private float duration = 0.8f;
 
+    private Coroutine floatCoroutine;
+
     public void Setup(string text, Color color)
     {
         textMesh.text = text;
         textMesh.color = color;
+
+        if (floatCoroutine != null)
+        {
+            StopCoroutine(floatCoroutine);
+        }
+        floatCoroutine = StartCoroutine(FloatRoutine(color));
     }
 
-    private void OnEnable()
-    {
-        StartCoroutine(FloatRoutine());
-    }
-
-    private IEnumerator FloatRoutine()
+    private IEnumerator FloatRoutine(Color startColor)
     {
         float elapsed = 0f;
-        Color startColor = textMesh.color;
 
         while (elapsed < duration)
         {
