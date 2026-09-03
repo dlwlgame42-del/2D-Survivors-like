@@ -10,9 +10,10 @@ public class Weapon01 : WeaponBase
         var targets = FindNearestEnemies(targetCount);
         if (targets.Count == 0) return;
 
-        float totalDamage = CalculateDamage() * targetCount;
+        float baseDamagePerShot = CalculateBaseDamage();
+        float totalBaseDamage = baseDamagePerShot * targetCount;
         int actualShotCount = targets.Count;
-        float damagePerShot = totalDamage / actualShotCount;
+        float compressedBaseDamage = totalBaseDamage / actualShotCount;
 
         foreach (var target in targets)
         {
@@ -24,8 +25,9 @@ public class Weapon01 : WeaponBase
 
             if (proj.TryGetComponent<Projectile>(out var projectile))
             {
+                float finalDamage = ApplyCritical(compressedBaseDamage);
                 projectile.SetDirection(dir);
-                projectile.SetDamage(damagePerShot);
+                projectile.SetDamage(finalDamage);
             }
         }
     }

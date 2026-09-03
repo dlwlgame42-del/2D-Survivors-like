@@ -30,19 +30,26 @@ public abstract class WeaponBase : MonoBehaviour
 
     protected abstract void Attack();
 
-    protected float CalculateDamage()
+    protected float CalculateBaseDamage()
     {
         float attackPower = playerStats.GetStat(StatType.AttackPower);
-        float damage = baseDamage + attackPower;
+        return baseDamage + attackPower;
+    }
 
+    protected float ApplyCritical(float damage)
+    {
         float critChance = playerStats.GetStat(StatType.CriticalChance);
         if (Random.value < critChance)
         {
             float critMultiplier = playerStats.GetStat(StatType.CriticalDamage);
             damage *= critMultiplier;
         }
-
         return damage;
+    }
+
+    protected float CalculateDamage()
+    {
+        return ApplyCritical(CalculateBaseDamage());
     }
 
     protected void DealDamage(IDamageable target)
