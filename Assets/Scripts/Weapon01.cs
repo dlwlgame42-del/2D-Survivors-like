@@ -8,6 +8,11 @@ public class Weapon01 : WeaponBase
     protected override void Attack()
     {
         var targets = FindNearestEnemies(targetCount);
+        if (targets.Count == 0) return;
+
+        float totalDamage = CalculateDamage() * targetCount;
+        int actualShotCount = targets.Count;
+        float damagePerShot = totalDamage / actualShotCount;
 
         foreach (var target in targets)
         {
@@ -20,7 +25,7 @@ public class Weapon01 : WeaponBase
             if (proj.TryGetComponent<Projectile>(out var projectile))
             {
                 projectile.SetDirection(dir);
-                projectile.SetDamage(CalculateDamage());
+                projectile.SetDamage(damagePerShot);
             }
         }
     }
