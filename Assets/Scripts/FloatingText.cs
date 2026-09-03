@@ -10,10 +10,11 @@ public class FloatingText : MonoBehaviour, IPoolable
 
     private Coroutine floatCoroutine;
 
-    public void Setup(string text, Color color)
+    public void Setup(string text, Color color, bool isBold = false)
     {
         textMesh.text = text;
         textMesh.color = color;
+        textMesh.fontStyle = isBold ? FontStyles.Bold : FontStyles.Normal;
 
         if (floatCoroutine != null)
         {

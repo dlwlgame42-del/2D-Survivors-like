@@ -52,5 +52,6 @@ MonoBehaviour:
     m_Bits: 64
   baseDamage: 5
   weaponLevel: 1
+  damageTextPrefab: {fileID: 5122158380978811762, guid: 0d5870241c39e924c985c9fcba3f1491, type: 3}
   projectilePrefab: {fileID: 283653766913339891, guid: b5729651448b5bb4cbf6a65b85225ca8, type: 3}
   targetCount: 1

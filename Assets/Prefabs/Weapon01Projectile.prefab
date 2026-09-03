@@ -172,3 +172,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 10
   lifeTime: 3
+  damageTextPrefab: {fileID: 5122158380978811762, guid: 0d5870241c39e924c985c9fcba3f1491, type: 3}

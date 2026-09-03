@@ -13,6 +13,9 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected int weaponLevel = 1;
     protected const int MaxWeaponLevel = 5;
 
+    [Header("데미지 텍스트")]
+    [SerializeField] protected GameObject damageTextPrefab;
+
     protected float fireTimer;
 
     protected virtual void Update()
@@ -36,20 +39,23 @@ public abstract class WeaponBase : MonoBehaviour
         return baseDamage + attackPower;
     }
 
-    protected float ApplyCritical(float damage)
+    protected float ApplyCritical(float damage, out bool isCritical)
     {
         float critChance = playerStats.GetStat(StatType.CriticalChance);
-        if (Random.value < critChance)
+        isCritical = Random.value < critChance;
+
+        if (isCritical)
         {
             float critMultiplier = playerStats.GetStat(StatType.CriticalDamage);
             damage *= critMultiplier;
         }
+
         return damage;
     }
 
     protected float CalculateDamage()
     {
-        return ApplyCritical(CalculateBaseDamage());
+        return ApplyCritical(CalculateBaseDamage(), out _);
     }
 
     protected void DealDamage(IDamageable target)
@@ -124,6 +130,21 @@ public abstract class WeaponBase : MonoBehaviour
         }
 
         return result;
+    }
+
+    protected void ShowDamageText(Vector3 worldPos, float damage, bool isCritical)
+    {
+        if (damageTextPrefab == null) return;
+
+        Vector3 spawnPos = worldPos + new Vector3(0, 0.5f, 0);
+        GameObject textObj = ObjectPoolManager.Instance.Get(damageTextPrefab, spawnPos, Quaternion.identity);
+
+        if (textObj.TryGetComponent<FloatingText>(out var floatingText))
+        {
+            string text = Mathf.RoundToInt(damage).ToString();
+            Color color = isCritical ? Color.yellow : Color.white;
+            floatingText.Setup(text, color, isCritical);
+        }
     }
 
     public void SetPlayerStats(PlayerStats stats)

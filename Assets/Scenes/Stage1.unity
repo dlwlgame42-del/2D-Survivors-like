@@ -4379,11 +4379,9 @@ MonoBehaviour:
   choiceButtons:
   - {fileID: 754171227}
   - {fileID: 667489090}
-  - {fileID: 0}
   choiceTexts:
   - {fileID: 669160130}
   - {fileID: 856197496}
-  - {fileID: 0}
   choiceBorders: []
 --- !u!114 &915670456
 MonoBehaviour:

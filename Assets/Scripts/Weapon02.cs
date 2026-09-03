@@ -33,8 +33,9 @@ public class Weapon02 : WeaponBase
         {
             if (enemyCollider.TryGetComponent<IDamageable>(out var damageable))
             {
-                float finalDamage = ApplyCritical(compressedBaseDamage);
+                float finalDamage = ApplyCritical(compressedBaseDamage, out bool isCrit);
                 DealSplitDamage(damageable, finalDamage);
+                ShowDamageText(enemyCollider.transform.position, finalDamage, isCrit);
             }
         }
     }

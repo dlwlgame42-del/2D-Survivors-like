@@ -101,6 +101,7 @@ MonoBehaviour:
     m_Bits: 64
   baseDamage: 5
   weaponLevel: 1
+  damageTextPrefab: {fileID: 5122158380978811762, guid: 0d5870241c39e924c985c9fcba3f1491, type: 3}
   coneAngle: 90
   coneAngleIncreasePerLevel: 30
   swingVisual: {fileID: 8935682844383114256}

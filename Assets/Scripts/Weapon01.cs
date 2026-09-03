@@ -25,9 +25,9 @@ public class Weapon01 : WeaponBase
 
             if (proj.TryGetComponent<Projectile>(out var projectile))
             {
-                float finalDamage = ApplyCritical(compressedBaseDamage);
+                float finalDamage = ApplyCritical(compressedBaseDamage, out bool isCrit);
                 projectile.SetDirection(dir);
-                projectile.SetDamage(finalDamage);
+                projectile.SetDamage(finalDamage, isCrit);
             }
         }
     }
