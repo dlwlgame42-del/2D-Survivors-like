@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 {
@@ -18,8 +19,14 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     [SerializeField] protected float bobAmount = 0.1f;
     [SerializeField] protected float tiltAmount = 5f;
 
+    [Header("피격 효과")]
+    [SerializeField] protected Color hitFlashColor = Color.red;
+    [SerializeField] protected float hitFlashDuration = 0.1f;
+
     private Vector3 baseLocalPos;
     private float bobTimer;
+    private Color originalColor;
+    private Coroutine flashCoroutine;
 
     protected float currentHealth;
     protected Transform target;
@@ -35,6 +42,7 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
         if (spriteRenderer != null)
         {
             baseLocalPos = spriteRenderer.transform.localPosition;
+            originalColor = spriteRenderer.color;
         }
     }
 
@@ -83,11 +91,31 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
         hitInvincibleTimer = hitInvincibleDuration;
 
         currentHealth -= amount;
+        PlayHitFlash();
+
         if (currentHealth <= 0)
         {
             isDead = true;
             Die();
         }
+    }
+
+    private void PlayHitFlash()
+    {
+        if (spriteRenderer == null) return;
+
+        if (flashCoroutine != null)
+        {
+            StopCoroutine(flashCoroutine);
+        }
+        flashCoroutine = StartCoroutine(HitFlashRoutine());
+    }
+
+    private IEnumerator HitFlashRoutine()
+    {
+        spriteRenderer.color = hitFlashColor;
+        yield return new WaitForSeconds(hitFlashDuration);
+        spriteRenderer.color = originalColor;
     }
 
     protected virtual void Die()
@@ -133,10 +161,19 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
         currentHealth = maxHealth;
         isDead = false;
         hitInvincibleTimer = 0f;
+
+        if (spriteRenderer != null && flashCoroutine == null)
+        {
+            spriteRenderer.color = originalColor;
+        }
     }
 
     public virtual void OnReleaseToPool()
     {
-        // 상태 초기화
+        if (flashCoroutine != null)
+        {
+            StopCoroutine(flashCoroutine);
+            flashCoroutine = null;
+        }
     }
 }
