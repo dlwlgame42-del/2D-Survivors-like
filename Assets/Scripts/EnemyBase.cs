@@ -15,7 +15,7 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     [Header("비주얼 애니메이션")]
     [SerializeField] protected SpriteRenderer spriteRenderer;
     [SerializeField] protected float bobSpeed = 8f;
-    [SerializeField] protected float bobAmount = 0.05f;
+    [SerializeField] protected float bobAmount = 0.1f;
     [SerializeField] protected float tiltAmount = 5f;
 
     private Vector3 baseLocalPos;
@@ -23,6 +23,10 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 
     protected float currentHealth;
     protected Transform target;
+
+    protected float hitInvincibleDuration = 0.05f;
+    protected bool isDead;
+    private float hitInvincibleTimer;
 
     protected virtual void Awake()
     {
@@ -36,6 +40,11 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 
     protected virtual void Update()
     {
+        if (hitInvincibleTimer > 0)
+        {
+            hitInvincibleTimer -= Time.deltaTime;
+        }
+
         Move();
     }
 
@@ -69,9 +78,14 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 
     public virtual void TakeDamage(float amount)
     {
+        if (isDead || hitInvincibleTimer > 0) return;
+
+        hitInvincibleTimer = hitInvincibleDuration;
+
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
+            isDead = true;
             Die();
         }
     }
@@ -117,6 +131,8 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
     public virtual void OnGetFromPool()
     {
         currentHealth = maxHealth;
+        isDead = false;
+        hitInvincibleTimer = 0f;
     }
 
     public virtual void OnReleaseToPool()
