@@ -6,6 +6,8 @@ public class Weapon02 : WeaponBase
     [SerializeField] private float coneAngleIncreasePerLevel = 30f;
     [SerializeField] private SwingVisual swingVisual;
 
+    private int assumedTargetCount = 1;
+
     private void Start()
     {
         swingVisual?.SetBarLength(searchRange);
@@ -23,13 +25,16 @@ public class Weapon02 : WeaponBase
 
         if (enemies.Length == 0) return;
 
-        float damagePerTarget = CalculateDamage() / enemies.Length;
+        float baseDamagePerHit = CalculateBaseDamage();
+        float totalBaseDamage = baseDamagePerHit * assumedTargetCount;
+        float compressedBaseDamage = totalBaseDamage / enemies.Length;
 
         foreach (var enemyCollider in enemies)
         {
             if (enemyCollider.TryGetComponent<IDamageable>(out var damageable))
             {
-                DealSplitDamage(damageable, damagePerTarget);
+                float finalDamage = ApplyCritical(compressedBaseDamage);
+                DealSplitDamage(damageable, finalDamage);
             }
         }
     }
@@ -51,6 +56,7 @@ public class Weapon02 : WeaponBase
     protected override void OnLevelUp()
     {
         coneAngle += coneAngleIncreasePerLevel;
+        assumedTargetCount++;
         swingVisual?.SetSwingRange(coneAngle);
     }
 }
