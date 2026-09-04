@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     private GameObject player;
 
     private Movement movement;
+    [SerializeField] private PlayerVisual playerVisual;
 
     private void Awake()
     {
@@ -27,6 +28,8 @@ public class PlayerController : MonoBehaviour
 
         Vector2 input = new Vector2(x, y).normalized;
         movement.MoveTo(new Vector3(input.x, input.y, 0));
+
+        playerVisual?.UpdateVisual(input);
     }
 
     private void LateUpdate()
