@@ -143,10 +143,10 @@ MonoBehaviour:
   contactDamage: 10
   expOrbPrefab: {fileID: 6640939284025890559, guid: 7a03a1f4ef1f6ff44a9a2c621a839f3a, type: 3}
   expAmount: 30
-  spriteRenderer: {fileID: 0}
-  bobSpeed: 8
-  bobAmount: 0.1
-  tiltAmount: 5
+  spriteRenderer: {fileID: 9148467254903810777}
+  bobSpeed: 5
+  bobAmount: 0.15
+  tiltAmount: 3
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
   healthBarCanvasPrefab: {fileID: 1266395743293435428, guid: 15e230a2ff65e774fba4bf0322e57d13, type: 3}
