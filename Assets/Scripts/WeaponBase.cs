@@ -18,8 +18,15 @@ public abstract class WeaponBase : MonoBehaviour
 
     protected float fireTimer;
 
+    public virtual void InitializeStats()
+    {
+        playerStats.SetStat(StatType.AttackRange, searchRange);
+    }
+
     protected virtual void Update()
     {
+        searchRange = playerStats.GetStat(StatType.AttackRange);
+
         float attackSpeed = playerStats.GetStat(StatType.AttackSpeed);
         float actualInterval = baseFireInterval / Mathf.Max(attackSpeed, 0.01f);
 

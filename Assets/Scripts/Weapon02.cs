@@ -7,10 +7,20 @@ public class Weapon02 : WeaponBase
     [SerializeField] private SwingVisual swingVisual;
 
     private int assumedTargetCount = 1;
+    private float lastAppliedRange = -1f;
 
-    private void Start()
+    protected override void Update()
     {
+        base.Update();
+        UpdateBarLengthIfNeeded();
+    }
+
+    private void UpdateBarLengthIfNeeded()
+    {
+        if (Mathf.Approximately(searchRange, lastAppliedRange)) return;
+
         swingVisual?.SetBarLength(searchRange);
+        lastAppliedRange = searchRange;
     }
 
     protected override void Attack()

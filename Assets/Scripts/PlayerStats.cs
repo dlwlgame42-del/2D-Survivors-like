@@ -64,4 +64,9 @@ public class PlayerStats : MonoBehaviour
         }
         return false;
     }
+    public void SetStat(StatType type, float value)
+    {
+        stats[type] = value;
+        ClampStat(type);
+    }
 }
