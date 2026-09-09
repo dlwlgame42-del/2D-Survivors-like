@@ -9,6 +9,10 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected LayerMask enemyLayer;
     [SerializeField] protected int baseDamage = 5;
 
+    [Header("공격 사운드")]
+    [SerializeField] protected AudioClip attackSound;
+    private AudioSource audioSource;
+
     [Header("강화")]
     [SerializeField] protected int weaponLevel = 1;
     protected const int MaxWeaponLevel = 5;
@@ -21,6 +25,19 @@ public abstract class WeaponBase : MonoBehaviour
     public virtual void InitializeStats()
     {
         playerStats.SetStat(StatType.AttackRange, searchRange);
+    }
+
+    protected virtual void Awake()
+    {
+        audioSource = gameObject.AddComponent<AudioSource>();
+    }
+
+    protected void PlayAttackSound()
+    {
+        if (attackSound != null)
+        {
+            audioSource.PlayOneShot(attackSound);
+        }
     }
 
     protected virtual void Update()

@@ -10,6 +10,8 @@ public class Weapon01 : WeaponBase
         var targets = FindNearestEnemies(targetCount);
         if (targets.Count == 0) return;
 
+        PlayAttackSound();
+
         float baseDamagePerShot = CalculateBaseDamage();
         float totalBaseDamage = baseDamagePerShot * targetCount;
         int actualShotCount = targets.Count;

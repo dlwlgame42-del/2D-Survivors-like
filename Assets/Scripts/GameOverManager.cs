@@ -12,6 +12,7 @@ public class GameOverManager : MonoBehaviour
     {
         Time.timeScale = 0f;
         gameOverPanel.SetActive(true);
+        SoundManager.Instance.PlayDefeat();
 
         int totalSeconds = Mathf.FloorToInt(gameTimer.ElapsedTime);
         int minutes = totalSeconds / 60;

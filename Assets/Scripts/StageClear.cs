@@ -22,6 +22,7 @@ public class StageClearManager : MonoBehaviour
     {
         Time.timeScale = 0f;
         clearPanel.SetActive(true);
+        SoundManager.Instance.PlayVictory();
 
         int totalSeconds = Mathf.FloorToInt(gameTimer.ElapsedTime);
         int minutes = totalSeconds / 60;

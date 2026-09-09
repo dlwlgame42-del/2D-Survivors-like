@@ -8,6 +8,8 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip clickSound;
     [SerializeField] private AudioClip levelUpSound;
     [SerializeField] private AudioClip bossWarningSound;
+    [SerializeField] private AudioClip victorySound;
+    [SerializeField] private AudioClip defeatSound;
 
     private AudioSource audioSource;
 
@@ -28,4 +30,6 @@ public class SoundManager : MonoBehaviour
     public void PlayClick() => audioSource.PlayOneShot(clickSound);
     public void PlayLevelUp() => audioSource.PlayOneShot(levelUpSound);
     public void PlayBossWarning() => audioSource.PlayOneShot(bossWarningSound);
+    public void PlayVictory() => audioSource.PlayOneShot(victorySound);
+    public void PlayDefeat() => audioSource.PlayOneShot(defeatSound);
 }

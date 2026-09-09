@@ -32,6 +32,7 @@ public class Weapon02 : WeaponBase
         Collider2D[] enemies = FindEnemiesInRange(coneAngle, dir);
 
         swingVisual?.PlaySwing(dir);
+        PlayAttackSound();
 
         if (enemies.Length == 0) return;
 
