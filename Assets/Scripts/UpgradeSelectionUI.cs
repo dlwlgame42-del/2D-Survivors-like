@@ -61,6 +61,7 @@ public class UpgradeSelectionUI : MonoBehaviour
 
     private void Select(UpgradeData data, UpgradeRarity rarity)
     {
+        SoundManager.Instance.PlayClick();
         panel.SetActive(false);
         onSelected?.Invoke(data, rarity);
     }

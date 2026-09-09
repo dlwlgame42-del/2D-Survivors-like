@@ -23,6 +23,7 @@ public class WeaponSelectionUI : MonoBehaviour
 
     private void SelectWeapon(GameObject weaponPrefab)
     {
+        SoundManager.Instance.PlayClick();
         weaponManager.EquipWeapon(weaponPrefab);
         panel.SetActive(false);
         Time.timeScale = 1f;

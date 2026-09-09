@@ -32,6 +32,7 @@ public class Boss01 : EnemyBase
     {
         base.Awake();
         SpawnHealthBar();
+        SoundManager.Instance.PlayBossWarning();
     }
 
     private void Start()

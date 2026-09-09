@@ -56,6 +56,7 @@ public class PlayerExperience : MonoBehaviour
         currentLevel++;
         expToNextLevel = Mathf.RoundToInt(expToNextLevel * 1.2f);
 
+        SoundManager.Instance.PlayLevelUp();
         upgradeManager.ShowUpgradeSelection();
     }
 }
