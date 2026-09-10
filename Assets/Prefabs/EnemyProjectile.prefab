@@ -139,7 +139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   maxHealth: 10
-  moveSpeed: 2
+  moveSpeed: 1
   contactDamage: 1
   expOrbPrefab: {fileID: 6640939284025890559, guid: 7a03a1f4ef1f6ff44a9a2c621a839f3a, type: 3}
   expAmount: 1
@@ -147,11 +147,13 @@ MonoBehaviour:
   bobSpeed: 8
   bobAmount: 0.05
   tiltAmount: 5
+  hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashDuration: 0.1
   preferredDistance: 5
   distanceTolerance: 0.5
   projectilePrefab: {fileID: 3362463235541512338, guid: fcd0613db18b6514ea8a46f4b14b025d, type: 3}
   attackCooldown: 5
-  projectileSpeed: 3
+  projectileSpeed: 2
   projectileDamage: 7
 --- !u!50 &8641366829716189197
 Rigidbody2D:

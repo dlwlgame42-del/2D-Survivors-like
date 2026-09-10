@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b60e7ff1f7e7c0b4cbd611ffe31f4490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMove
-  maxHealth: 10
+  maxHealth: 15
   moveSpeed: 2
   contactDamage: 3
   expOrbPrefab: {fileID: 6640939284025890559, guid: 7a03a1f4ef1f6ff44a9a2c621a839f3a, type: 3}
@@ -56,6 +56,8 @@ MonoBehaviour:
   bobSpeed: 8
   bobAmount: 0.05
   tiltAmount: 5
+  hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashDuration: 0.1
 --- !u!50 &3476160723155577656
 Rigidbody2D:
   serializedVersion: 5

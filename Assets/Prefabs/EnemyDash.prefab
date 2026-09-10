@@ -138,15 +138,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc4d52773f15afc47b29daad0151a3ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDash
-  maxHealth: 10
-  moveSpeed: 2
-  contactDamage: 10
+  maxHealth: 20
+  moveSpeed: 3
+  contactDamage: 8
   expOrbPrefab: {fileID: 6640939284025890559, guid: 7a03a1f4ef1f6ff44a9a2c621a839f3a, type: 3}
   expAmount: 1
   spriteRenderer: {fileID: 5581049566143301335}
   bobSpeed: 8
   bobAmount: 0.05
   tiltAmount: 5
+  hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashDuration: 0.1
   idleDuration: 1
   dashSpeed: 15
   dashDuration: 0.3
