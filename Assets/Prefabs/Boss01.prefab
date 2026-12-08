@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 168c0335d0ef153429222d652e34b609, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss01
-  maxHealth: 500
+  maxHealth: 300
   moveSpeed: 1
   contactDamage: 10
   expOrbPrefab: {fileID: 6640939284025890559, guid: 7a03a1f4ef1f6ff44a9a2c621a839f3a, type: 3}

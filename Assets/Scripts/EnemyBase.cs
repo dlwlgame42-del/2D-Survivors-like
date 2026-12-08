@@ -48,12 +48,15 @@ public abstract class EnemyBase : MonoBehaviour, IPoolable, IDamageable
 
     protected virtual void Update()
     {
+        UpdateHitInvincibility();
+        Move();
+    }
+    protected void UpdateHitInvincibility()
+    {
         if (hitInvincibleTimer > 0)
         {
             hitInvincibleTimer -= Time.deltaTime;
         }
-
-        Move();
     }
 
     protected virtual void Move()

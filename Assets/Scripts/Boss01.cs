@@ -42,6 +42,8 @@ public class Boss01 : EnemyBase
 
     protected override void Update()
     {
+        UpdateHitInvincibility();
+
         if (!isPatternRunning)
         {
             Move();
@@ -81,30 +83,6 @@ public class Boss01 : EnemyBase
 
             isPatternRunning = false;
         }
-    }
-
-    private IEnumerator PatternRoutine()
-    {
-        isPatternRunning = true;
-
-        yield return new WaitForSeconds(patternInterval);
-
-        PatternType chosen = ChooseNextPattern();
-
-        switch (chosen)
-        {
-            case PatternType.RadialBurst:
-                yield return StartCoroutine(RadialBurstPattern());
-                break;
-            case PatternType.DashCombo:
-                yield return StartCoroutine(DashComboPattern());
-                break;
-            case PatternType.Summon:
-                yield return StartCoroutine(SummonPattern());
-                break;
-        }
-
-        isPatternRunning = false;
     }
 
     private PatternType ChooseNextPattern()
